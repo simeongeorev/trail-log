@@ -1,4 +1,4 @@
-# TrailAtlas
+# TrailLog
 
 ---
 
