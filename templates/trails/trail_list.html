@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Trails - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content">
+    <div class="page-head">
+        <h1>Trail Map</h1>
+        {% if user.is_authenticated %}
+            <a href="{% url 'trail-create' %}" class="btn">+ Add Trail</a>
+        {% endif %}
+    </div>
+
+    <form method="get" class="filter-bar">
+        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search trails by name...">
+        <select name="difficulty">
+            <option value="">All difficulties</option>
+            <option value="easy" {% if selected_difficulty == 'easy' %}selected{% endif %}>Easy</option>
+            <option value="moderate" {% if selected_difficulty == 'moderate' %}selected{% endif %}>Moderate</option>
+            <option value="hard" {% if selected_difficulty == 'hard' %}selected{% endif %}>Hard</option>
+        </select>
+        <select name="park">
+            <option value="">All parks</option>
+            {% for park in parks %}
+                <option value="{{ park.pk }}" {% if selected_park == park.pk|stringformat:"s" %}selected{% endif %}>{{ park.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn">Filter</button>
+    </form>
+
+    {% if trails %}
+        <div class="card-grid">
+            {% for trail in trails %}
+                {% include 'trails/_trail_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">
+            {% if request.GET.q or selected_difficulty or selected_park %}
+                No trails match your filters. Loosen them and try again.
+            {% else %}
+                No trails charted yet. The mountain paths are unmapped.
+            {% endif %}
+        </p>
+    {% endif %}
+</main>
+{% endblock %}

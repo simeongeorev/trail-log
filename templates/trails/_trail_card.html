@@ -1,0 +1,22 @@
+<div class="card">
+    {% if trail.trail_map %}
+        <a href="{% url 'trail-detail' trail.pk %}">
+            <img class="card-image" src="{{ trail.trail_map.url }}" alt="{{ trail.name }}">
+        </a>
+    {% else %}
+        <a href="{% url 'trail-detail' trail.pk %}">
+            <div class="card-image placeholder">Forest Switchbacks</div>
+        </a>
+    {% endif %}
+    <div class="card-body">
+        <h2><a href="{% url 'trail-detail' trail.pk %}">{{ trail.name }}</a></h2>
+        <p class="card-subtitle">{{ trail.park.name }}</p>
+        <ul class="card-facts">
+            <li>Distance: {{ trail.distance_km }} km</li>
+            <li>Difficulty: <span class="badge badge-{{ trail.difficulty }}">{{ trail.get_difficulty_display }}</span></li>
+            <li>Route: {{ trail.get_route_type_display }}</li>
+            <li>Gain: {{ trail.elevation_gain_m }} m</li>
+        </ul>
+        <a href="{% url 'trail-detail' trail.pk %}" class="btn btn-secondary">View trail</a>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - TrailAtlas{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Chart the mountains.<br>Share the forests.</h1>
+        <p class="hero-sub">
+            TrailAtlas is a field guide to Bulgaria's national parks —
+            distance, elevation, route type and the wild places along the way.
+        </p>
+        {% if user.is_authenticated %}
+            <div class="hero-actions">
+                <a href="{% url 'trail-create' %}" class="btn btn-primary">+ Chart a new trail</a>
+                <a href="{% url 'trail-list' %}" class="btn btn-secondary">Browse trails</a>
+            </div>
+        {% else %}
+            <div class="hero-actions">
+                <a href="{% url 'trail-list' %}" class="btn btn-primary">Browse trails</a>
+                <a href="{% url 'register' %}" class="btn btn-secondary">Create an account</a>
+                <a href="{% url 'login' %}" class="btn btn-ghost">Log in</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<main class="content">
+    <form method="get" action="{% url 'trail-list' %}" class="quick-search">
+        <input type="text" name="q" placeholder="Search trails by name — try a ridge, a lake, a pass...">
+        <button type="submit" class="btn btn-primary">Search trails</button>
+    </form>
+
+    {% if latest_trails %}
+        <section class="home-section">
+            <div class="section-head">
+                <h2>Latest trails on the map</h2>
+                <a href="{% url 'trail-list' %}" class="section-more">All trails &rarr;</a>
+            </div>
+            <div class="card-grid">
+                {% for trail in latest_trails %}
+                    {% include 'trails/_trail_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if featured_parks %}
+        <section class="home-section">
+            <div class="section-head">
+                <h2>Featured national parks</h2>
+                <a href="{% url 'park-list' %}" class="section-more">All parks &rarr;</a>
+            </div>
+            <div class="card-grid">
+                {% for park in featured_parks %}
+                    {% include 'parks/_park_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <div class="stat-band">
+        <div class="stat">
+            <span class="stat-value">{{ total_parks }}</span>
+            <span class="stat-label">Parks mapped</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value">{{ total_trails }}</span>
+            <span class="stat-label">Trails in the atlas</span>
+        </div>
+    </div>
+</main>
+{% endblock %}

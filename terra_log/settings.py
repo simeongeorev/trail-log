@@ -32,6 +32,8 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost').split(','
 # Application definition
 PROJECT_APPS = [
     'accounts',
+    'parks',
+    'trails'
 ]
 
 INSTALLED_APPS = [

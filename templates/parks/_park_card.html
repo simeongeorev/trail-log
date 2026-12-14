@@ -1,0 +1,21 @@
+<div class="card">
+    {% if park.cover_image %}
+        <a href="{% url 'park-detail' park.pk %}">
+            <img class="card-image" src="{{ park.cover_image.url }}" alt="{{ park.name }}">
+        </a>
+    {% else %}
+        <a href="{% url 'park-detail' park.pk %}">
+            <div class="card-image placeholder">Highlands &amp; Pine Forest</div>
+        </a>
+    {% endif %}
+    <div class="card-body">
+        <h2><a href="{% url 'park-detail' park.pk %}">{{ park.name }}</a></h2>
+        <p class="card-subtitle">{{ park.region }}</p>
+        <ul class="card-facts">
+            <li>Established: {{ park.established_year|default:"unknown" }}</li>
+            <li>Area: {{ park.area_sq_km|default:"-" }} sq km</li>
+            <li>Trails mapped: {{ park.trails.count }}</li>
+        </ul>
+        <a href="{% url 'park-detail' park.pk %}" class="btn btn-secondary">Explore</a>
+    </div>
+</div>

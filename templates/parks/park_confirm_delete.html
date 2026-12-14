@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete {{ object.name }} - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content content-narrow">
+    <h1>Delete {{ object.name }}?</h1>
+
+    <p>
+        This will remove
+        <strong>{{ object.name }}</strong> ({{ object.region }})
+        and all <strong>{{ object.trails.count }}</strong> trail
+        {% if object.trails.count == 1 %}entry{% else %}entries{% endif %}
+        mapped inside it. This action cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, delete the park</button>
+            <a href="{% url 'park-detail' object.pk %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

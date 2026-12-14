@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ trail.name }} - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content">
+    <nav class="breadcrumb">
+        <a href="{% url 'park-list' %}">Parks</a> &rsaquo;
+        <a href="{% url 'park-detail' trail.park.pk %}">{{ trail.park.name }}</a> &rsaquo;
+        {{ trail.name }}
+    </nav>
+
+    <div class="detail-hero">
+        <div class="detail-hero-text">
+            <h1>{{ trail.name }}</h1>
+            <p class="card-subtitle">
+                <a href="{% url 'park-detail' trail.park.pk %}">{{ trail.park.name }}</a>
+                &middot; {{ trail.park.region }}
+            </p>
+            <p class="badge badge-{{ trail.difficulty }}">{{ trail.get_difficulty_display }}</p>
+            <div class="row-actions">
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'trail-toggle-save' trail.pk %}" class="inline-form">
+                        {% csrf_token %}
+                        {% if user in trail.saved_by.all %}
+                            <button type="submit" class="btn btn-secondary">Unsave</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-secondary">Save trail</button>
+                        {% endif %}
+                    </form>
+                    {% if trail.created_by == user or user.is_superuser %}
+                        <a href="{% url 'trail-edit' trail.pk %}" class="btn btn-secondary">Edit</a>
+                        <a href="{% url 'trail-delete' trail.pk %}" class="btn btn-danger">Delete</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        {% if trail.trail_map %}
+            <img class="detail-hero-image" src="{{ trail.trail_map.url }}" alt="{{ trail.name }}">
+        {% else %}
+            <div class="detail-hero-image placeholder">Ridge Line</div>
+        {% endif %}
+    </div>
+
+    <div class="fact-grid">
+        <div class="fact">
+            <span class="fact-label">Distance</span>
+            <span class="fact-value">{{ trail.distance_km }} km</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Elevation Gain</span>
+            <span class="fact-value">{{ trail.elevation_gain_m }} m</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Elevation Loss</span>
+            <span class="fact-value">{{ trail.elevation_loss_m }} m</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Route Type</span>
+            <span class="fact-value">{{ trail.get_route_type_display }}</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Mapped By</span>
+            <span class="fact-value">{{ trail.created_by.username }}</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Mapped On</span>
+            <span class="fact-value">{{ trail.created_at|date:"j M Y" }}</span>
+        </div>
+    </div>
+
+    {% if trail.description %}
+        <section class="prose">
+            <h2>Trail Notes</h2>
+            <p>{{ trail.description|linebreaksbr }}</p>
+        </section>
+    {% endif %}
+
+    {% if trail.features.all %}
+        <section class="prose">
+            <h2>Features Along the Route</h2>
+            <ul class="tag-list">
+                {% for feature in trail.features.all %}
+                    <li class="tag">{{ feature.name }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

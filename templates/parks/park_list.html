@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}National Parks - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content">
+    <div class="page-head">
+        <h1>National Parks</h1>
+        {% if perms.parks.add_nationalpark %}
+            <a href="{% url 'park-create' %}" class="btn">+ Add Park</a>
+        {% endif %}
+    </div>
+
+    <form method="get" class="filter-bar">
+        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search parks by name...">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    {% if parks %}
+        <div class="card-grid">
+            {% for park in parks %}
+                {% include 'parks/_park_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">
+            {% if request.GET.q %}No parks match "{{ request.GET.q }}". Try a different search.{% else %}No parks on the map yet. The highlands are waiting.{% endif %}
+        </p>
+    {% endif %}
+</main>
+{% endblock %}

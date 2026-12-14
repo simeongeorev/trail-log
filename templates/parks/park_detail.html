@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ park.name }} - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content">
+    <nav class="breadcrumb">
+        <a href="{% url 'park-list' %}">Parks</a> &rsaquo; {{ park.name }}
+    </nav>
+
+    <div class="detail-hero">
+        <div class="detail-hero-text">
+            <h1>{{ park.name }}</h1>
+            <p class="card-subtitle">{{ park.region }}</p>
+            {% if perms.parks.change_nationalpark %}
+                <div class="row-actions">
+                    <a href="{% url 'park-edit' park.pk %}" class="btn btn-secondary">Edit</a>
+                    <a href="{% url 'park-delete' park.pk %}" class="btn btn-danger">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+        {% if park.cover_image %}
+            <img class="detail-hero-image" src="{{ park.cover_image.url }}" alt="{{ park.name }}">
+        {% else %}
+            <div class="detail-hero-image placeholder">Alpine Meadow</div>
+        {% endif %}
+    </div>
+
+    <div class="fact-grid">
+        <div class="fact">
+            <span class="fact-label">Year Established</span>
+            <span class="fact-value">{{ park.established_year|default:"Unknown" }}</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Area</span>
+            <span class="fact-value">{{ park.area_sq_km|default:"-" }} sq km</span>
+        </div>
+        <div class="fact">
+            <span class="fact-label">Trails Mapped</span>
+            <span class="fact-value">{{ trails|length }}</span>
+        </div>
+    </div>
+
+    {% if park.description %}
+        <section class="prose">
+            <h2>About this park</h2>
+            <p>{{ park.description|linebreaksbr }}</p>
+        </section>
+    {% endif %}
+
+    <section class="related-section">
+        <h2>Trails in {{ park.name }}</h2>
+        {% if trails %}
+            <div class="card-grid">
+                {% for trail in trails %}
+                    <div class="card">
+                        <div class="card-body">
+                            <h3><a href="{% url 'trail-detail' trail.pk %}">{{ trail.name }}</a></h3>
+                            <ul class="card-facts">
+                                <li>Distance: {{ trail.distance_km }} km</li>
+                                <li>Difficulty: {{ trail.get_difficulty_display }}</li>
+                                <li>Route: {{ trail.get_route_type_display }}</li>
+                            </ul>
+                            <a href="{% url 'trail-detail' trail.pk %}" class="btn btn-secondary">View trail</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">No trails mapped here yet.
+                {% if user.is_authenticated %}
+                    <a href="{% url 'trail-create' %}">Be the first to chart one</a>.
+                {% endif %}
+            </p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
