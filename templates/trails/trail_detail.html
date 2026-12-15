@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load star_rating %}
 
 {% block title %}{{ trail.name }} - TrailAtlas{% endblock %}
 
@@ -86,5 +87,84 @@
             </ul>
         </section>
     {% endif %}
+
+    <section class="related-section">
+        <div class="section-head">
+            <h2>Condition Reports</h2>
+            {% if user.is_authenticated %}
+                <a href="{% url 'condition-create' trail.pk %}" class="btn btn-secondary">Report conditions</a>
+            {% endif %}
+        </div>
+        {% if trail.condition_reports.all %}
+            <div class="report-list">
+                {% for report in trail.condition_reports.all %}
+                    <div class="report-item">
+                        <div class="report-item-main">
+                            <p class="card-subtitle">
+                                <span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span>
+                                &middot; {{ report.reported_at|date:"j M Y" }}
+                                &middot; by {{ report.author.username }}
+                            </p>
+                            <p>{{ report.notes|linebreaksbr }}</p>
+                            {% if report.photo %}
+                                <img class="report-photo" src="{{ report.photo.url }}" alt="Condition photo">
+                            {% endif %}
+                        </div>
+                        {% if report.author == user or user.is_superuser %}
+                            <div class="row-actions">
+                                <a href="{% url 'condition-edit' report.pk %}" class="btn btn-secondary">Edit</a>
+                                <a href="{% url 'condition-delete' report.pk %}" class="btn btn-danger">Delete</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">
+                No condition reports yet.
+                {% if user.is_authenticated %}
+                    Be the first to <a href="{% url 'condition-create' trail.pk %}">report the trail</a>.
+                {% endif %}
+            </p>
+        {% endif %}
+    </section>
+
+    <section class="related-section">
+        <div class="section-head">
+            <h2>Reviews</h2>
+            {% if user.is_authenticated %}
+                <a href="{% url 'review-create' trail.pk %}" class="btn btn-secondary">Leave a review</a>
+            {% endif %}
+        </div>
+        {% if trail.reviews.all %}
+            <div class="report-list">
+                {% for review in trail.reviews.all %}
+                    <div class="report-item">
+                        <div class="report-item-main">
+                            <p class="card-subtitle">
+                                {{ review.rating|rating_stars }}
+                                &middot; Hiked {{ review.hiked_on|date:"j M Y" }}
+                                &middot; by {{ review.author.username }}
+                            </p>
+                            <p>{{ review.comment|linebreaksbr }}</p>
+                        </div>
+                        {% if review.author == user or user.is_superuser %}
+                            <div class="row-actions">
+                                <a href="{% url 'review-edit' review.pk %}" class="btn btn-secondary">Edit</a>
+                                <a href="{% url 'review-delete' review.pk %}" class="btn btn-danger">Delete</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-state">
+                No reviews yet.
+                {% if user.is_authenticated %}
+                    <a href="{% url 'review-create' trail.pk %}">Be the first to review this trail</a>.
+                {% endif %}
+            </p>
+        {% endif %}
+    </section>
 </main>
 {% endblock %}

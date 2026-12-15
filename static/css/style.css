@@ -434,6 +434,18 @@ body {
     background-color: #8c3a2e;
 }
 
+.badge-open {
+    background-color: #3f7d4e;
+}
+
+.badge-caution {
+    background-color: #b07d2e;
+}
+
+.badge-closed {
+    background-color: #8c3a2e;
+}
+
 .tag-list {
     list-style: none;
     padding: 0;
@@ -450,6 +462,63 @@ body {
     border-radius: 12px;
     padding: 4px 12px;
     font-size: 0.85rem;
+}
+
+/* ---------- Condition reports & reviews ---------- */
+
+.report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.report-item {
+    background: #ffffff;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.report-item-main {
+    flex: 1 1 320px;
+}
+
+.report-item-main > p {
+    margin: 4px 0 0;
+}
+
+.report-photo {
+    max-width: 220px;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-top: 10px;
+    display: block;
+}
+
+.stars {
+    color: #b07d2e;
+    font-size: 1rem;
+    letter-spacing: 2px;
+}
+
+.rating-stars {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.text-gold {
+    color: #b07d2e;
+}
+
+.text-muted {
+    color: #cdd6cd;
 }
 
 /* ---------- Stacked forms (parks / trails) ---------- */

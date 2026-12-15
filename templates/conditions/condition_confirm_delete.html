@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Condition Report - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content content-narrow">
+    <h1>Delete This Condition Report?</h1>
+
+    <p>
+        This will remove your
+        <strong>{{ object.get_status_display|lower }}</strong>
+        report for <strong>{{ object.trail.name }}</strong>
+        (added {{ object.reported_at|date:"j M Y" }}).
+        This action cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, delete the report</button>
+            <a href="{% url 'trail-detail' object.trail.pk %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Review - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content content-narrow">
+    <h1>Delete This Review?</h1>
+
+    <p>
+        This will remove your
+        <strong>{{ object.rating }}/5</strong>
+        review for <strong>{{ object.trail.name }}</strong>
+        (hiked {{ object.hiked_on|date:"j M Y" }}).
+        This action cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, delete the review</button>
+            <a href="{% url 'trail-detail' object.trail.pk %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

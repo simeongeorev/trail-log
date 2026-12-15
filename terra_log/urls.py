@@ -21,9 +21,10 @@ from django.conf.urls.static import static
 from trails.views import HomeView
 
 urlpatterns = [
-                   path('', HomeView.as_view(), name='home'),
-                   path('admin/', admin.site.urls),
+                  path('', HomeView.as_view(), name='home'),
+                  path('admin/', admin.site.urls),
                   path('accounts/', include('accounts.urls')),
                   path('parks/', include('parks.urls')),
-                  path('trails/', include('trails.urls'))
+                  path('trails/', include('trails.urls')),
+                  path('conditions/', include('conditions.urls'))
               ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
