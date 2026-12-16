@@ -22,6 +22,15 @@ class HomeView(TemplateView):
         return context
 
 
+class SavedTrailsView(LoginRequiredMixin, TemplateView):
+    template_name = 'trails/trail_saved.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['saved_trails'] = self.request.user.saved_trails.select_related('park', 'created_by')
+        return context
+
+
 class TrailListView(ListView):
     model = Trail
     template_name = 'trails/trail_list.html'

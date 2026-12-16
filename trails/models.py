@@ -37,6 +37,9 @@ class Trail(models.Model):
     description = models.TextField(blank=True)
     trail_map = models.ImageField(upload_to='trails/', null=True, blank=True)
 
+    start_point = models.CharField(max_length=120, blank=True, default='')
+    end_point = models.CharField(max_length=120, blank=True, default='')
+
     park = models.ForeignKey(
         to=NationalPark,
         on_delete=models.CASCADE,

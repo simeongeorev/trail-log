@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Saved Trails - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content">
+    <div class="page-head">
+        <h1>Your Saved Trails</h1>
+        <a href="{% url 'trail-list' %}" class="btn btn-secondary">Browse all trails</a>
+    </div>
+
+    {% if saved_trails %}
+        <div class="card-grid">
+            {% for trail in saved_trails %}
+                {% include 'trails/_trail_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">
+            You haven't saved any trails yet.
+            <a href="{% url 'trail-list' %}">Find one worth keeping</a>.
+        </p>
+    {% endif %}
+</main>
+{% endblock %}

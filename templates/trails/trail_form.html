@@ -31,5 +31,32 @@
             <a href="{% if object %}{% url 'trail-detail' object.pk %}{% else %}{% url 'trail-list' %}{% endif %}" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
+
+    <script>
+        (function () {
+            var routeType = document.getElementById('id_route_type');
+            var startPoint = document.getElementById('id_start_point');
+            var endPoint = document.getElementById('id_end_point');
+
+            // loops and out-and-backs come back the way you came,
+            // so there's no separate end point to type in
+            function syncEndPoint() {
+                var closedRoute = routeType.value === 'loop' || routeType.value === 'out_and_back';
+                if (closedRoute) {
+                    endPoint.value = startPoint.value;
+                    endPoint.disabled = true;
+                    endPoint.classList.add('field-disabled');
+                } else {
+                    endPoint.disabled = false;
+                    endPoint.classList.remove('field-disabled');
+                }
+            }
+
+            if (routeType) {
+                routeType.addEventListener('change', syncEndPoint);
+                syncEndPoint(); // run once for the edit form
+            }
+        })();
+    </script>
 </main>
 {% endblock %}

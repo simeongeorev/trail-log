@@ -1,0 +1,10 @@
+{% if widget.is_initial and widget.value %}
+    <div class="image-widget">
+        <img class="image-widget-preview" src="{{ widget.value.url }}" alt="Current map image">
+        <label class="image-widget-remove" for="{{ widget.checkbox_id }}">
+            <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}">
+            Remove current image
+        </label>
+    </div>
+{% endif %}
+<input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>

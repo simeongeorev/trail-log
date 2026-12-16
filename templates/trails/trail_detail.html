@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load star_rating %}
+{% load star_rating trail_tags %}
 
 {% block title %}{{ trail.name }} - TrailAtlas{% endblock %}
 
@@ -14,11 +14,17 @@
     <div class="detail-hero">
         <div class="detail-hero-text">
             <h1>{{ trail.name }}</h1>
+            {% if trail.start_point or trail.end_point %}
+                <p class="card-subtitle">
+                    {% if trail.start_point %}Start: {{ trail.start_point }}{% endif %}
+                    {% if trail.end_point and trail.end_point != trail.start_point %} &rarr; End: {{ trail.end_point }}{% endif %}
+                </p>
+            {% endif %}
             <p class="card-subtitle">
                 <a href="{% url 'park-detail' trail.park.pk %}">{{ trail.park.name }}</a>
                 &middot; {{ trail.park.region }}
             </p>
-            <p class="badge badge-{{ trail.difficulty }}">{{ trail.get_difficulty_display }}</p>
+            <p class="badge badge-{{ trail.difficulty|difficulty_color }}">{{ trail.get_difficulty_display }}</p>
             <div class="row-actions">
                 {% if user.is_authenticated %}
                     <form method="post" action="{% url 'trail-toggle-save' trail.pk %}" class="inline-form">
@@ -50,11 +56,11 @@
         </div>
         <div class="fact">
             <span class="fact-label">Elevation Gain</span>
-            <span class="fact-value">{{ trail.elevation_gain_m }} m</span>
+            <span class="fact-value">{{ trail.elevation_gain_m|format_elevation }}</span>
         </div>
         <div class="fact">
             <span class="fact-label">Elevation Loss</span>
-            <span class="fact-value">{{ trail.elevation_loss_m }} m</span>
+            <span class="fact-value">{{ trail.elevation_loss_m|format_elevation }}</span>
         </div>
         <div class="fact">
             <span class="fact-label">Route Type</span>
@@ -101,7 +107,7 @@
                     <div class="report-item">
                         <div class="report-item-main">
                             <p class="card-subtitle">
-                                <span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span>
+                                <span class="badge badge-{{ report.status|status_color }}">{{ report.get_status_display }}</span>
                                 &middot; {{ report.reported_at|date:"j M Y" }}
                                 &middot; by {{ report.author.username }}
                             </p>

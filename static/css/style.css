@@ -540,6 +540,38 @@ body {
     gap: 10px;
 }
 
+.field-disabled {
+    background-color: #eef1ee;
+    color: #636e72;
+    cursor: not-allowed;
+}
+
+.image-widget {
+    margin-bottom: 10px;
+}
+
+.image-widget-preview {
+    display: block;
+    max-width: 220px;
+    max-height: 150px;
+    object-fit: cover;
+    border: 1px solid #b2bec3;
+    border-radius: 6px;
+}
+
+.image-widget-remove {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #8c3a2e;
+    cursor: pointer;
+}
+
+.image-widget-remove input {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
 /* ---------- Home page ---------- */
 
 .hero {

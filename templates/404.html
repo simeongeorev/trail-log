@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found - TrailAtlas{% endblock %}
+
+{% block content %}
+<main class="content content-narrow">
+    <div class="prose">
+        <h1>404 &mdash; Off the trail</h1>
+        <p>
+            The page you're looking for doesn't exist or has been moved.
+            Maybe you took a wrong turn on the map.
+        </p>
+        <div class="form-actions">
+            <a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+            <a href="{% url 'trail-list' %}" class="btn btn-secondary">Browse trails</a>
+        </div>
+    </div>
+</main>
+{% endblock %}
