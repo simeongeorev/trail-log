@@ -26,5 +26,6 @@ urlpatterns = [
                   path('accounts/', include('accounts.urls')),
                   path('parks/', include('parks.urls')),
                   path('trails/', include('trails.urls')),
-                  path('conditions/', include('conditions.urls'))
+                  path('conditions/', include('conditions.urls')),
+                  path('api/', include('api.urls')),
               ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -6,6 +6,7 @@ from django.views.generic import CreateView, UpdateView, DeleteView
 from trails.models import Trail
 from .forms import ConditionReportForm, TrailReviewForm
 from .models import ConditionReport, TrailReview
+from .tasks import resize_condition_photo
 
 
 class AuthorOwnerMixin(UserPassesTestMixin):
@@ -47,6 +48,15 @@ class ConditionReportCreateView(
     model = ConditionReport
     form_class = ConditionReportForm
     template_name = 'conditions/condition_form.html'
+
+    def form_valid(self, form):
+        trail = get_object_or_404(Trail, pk=self.kwargs['trail_pk'])
+        form.instance.trail = trail
+        form.instance.author = self.request.user
+        response = super().form_valid(form)
+        if self.object.photo:
+            resize_condition_photo.delay(self.object.pk)
+        return response
 
 
 class ConditionReportUpdateView(
