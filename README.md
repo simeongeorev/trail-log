@@ -72,7 +72,7 @@ cd trail-log
 Windows (PowerShell):
 
 ```powershell
-python -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
