@@ -6,7 +6,7 @@ from django.views.generic import CreateView, UpdateView, DeleteView
 from trails.models import Trail
 from .forms import ConditionReportForm, TrailReviewForm
 from .models import ConditionReport, TrailReview
-from .tasks import resize_condition_photo
+from .tasks import enqueue_resize_photo
 
 
 class AuthorOwnerMixin(UserPassesTestMixin):
@@ -55,7 +55,7 @@ class ConditionReportCreateView(
         form.instance.author = self.request.user
         response = super().form_valid(form)
         if self.object.photo:
-            resize_condition_photo.delay(self.object.pk)
+            enqueue_resize_photo(self.object.pk)
         return response
 
 
